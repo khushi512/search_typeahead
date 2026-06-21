@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Typeahead</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ── Hero / Search area ─────────────────────────────────── -->
+    <section class="hero">
+      <div class="logo">
+        <span class="logo-text">TypeAhead</span>
+      </div>
+      <p class="tagline">Distributed Cache &nbsp;·&nbsp; Consistent Hashing &nbsp;·&nbsp; Batch Writes &nbsp;·&nbsp; Decay Trending</p>
+
+      <div class="search-container" id="searchContainer">
+        <div class="search-input-wrapper">
+          <div class="search-bar" id="searchBar">
+            <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search anything..."
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="50"
+            />
+            <button id="clearBtn" class="btn-clear" title="Clear" aria-label="Clear search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Suggestions dropdown -->
+          <div id="suggestionsBox" class="suggestions-box hidden">
+            <ul id="suggestionsList" role="listbox"></ul>
+            <div id="suggestionsFooter" class="sugg-footer hidden">
+              <span id="cacheInfo"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="search-actions">
+          <button id="searchBtn" class="btn-search">Search</button>
+        </div>
+      </div>
+
+      <!-- Search result -->
+      <div id="searchResult" class="search-result hidden">
+        <span class="result-badge">Searched</span>
+        <span id="resultText"></span>
+      </div>
+    </section>
+
+    <!-- ── Stats bar ─────────────────────────────────────────── -->
+    <section class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statHitRate">—</div>
+          <div class="stat-label">Cache Hit Rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statP95">—</div>
+          <div class="stat-label">p95 Latency</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statWriteReduction">—</div>
+          <div class="stat-label">Write Reduction</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statNode">—</div>
+          <div class="stat-label">Cache Node</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Main content ──────────────────────────────────────── -->
+    <section class="main-content">
+
+      <!-- Trending searches -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2><span class="panel-icon">🔥</span> Trending Searches</h2>
+          <span class="panel-hint">Updates every 30s</span>
+        </div>
+        <div id="trendingGrid" class="trending-grid">
+          <div class="skeleton-row"></div>
+          <div class="skeleton-row"></div>
+          <div class="skeleton-row"></div>
+          <div class="skeleton-row"></div>
+        </div>
+      </div>
+
+      <!-- Cache debug -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2><span class="panel-icon">🗂️</span> Cache Debug</h2>
+        </div>
+        <div class="debug-body">
+          <p class="debug-hint">Type a prefix above to see which cache node owns it.</p>
+          <div id="debugInfo" class="debug-info hidden">
+            <div class="debug-row"><span class="dl">Prefix</span><code id="dbgPrefix">—</code></div>
+            <div class="debug-row"><span class="dl">Node</span><code id="dbgNode">—</code></div>
+            <div class="debug-row"><span class="dl">Cache Key</span><code id="dbgKey">—</code></div>
+            <div class="debug-row"><span class="dl">Status</span><span id="dbgStatus">—</span></div>
+            <div class="debug-row"><span class="dl">TTL</span><code id="dbgTtl">—</code></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
